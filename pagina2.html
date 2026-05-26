@@ -1,37 +1,38 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Cadastro | Organize Já</title>
-  <meta name="description" content="Tela de cadastro do Organize Já, projeto acadêmico para organização de tarefas, estudos e compromissos.">
-
+  <title>Cadastro | OrganizeJ</title>
+  <meta name="description" content="Tela de cadastro do OrganizeJ integrada à API local com Node.js, Express e SQLite.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="./style.css">
 </head>
 
-<body>
+<body data-page="cadastro">
   <header class="site-header">
     <div class="container header-container">
-      <a href="index.html" class="logo">Organize Já</a>
+      <a href="index.html" class="logo">OrganizeJ</a>
 
-      <nav class="nav-menu">
+      <nav class="nav-menu" aria-label="Navegação principal">
         <ul>
-          <li><a href="index.html#inicio">Início</a></li>
-          <li><a href="index.html#sobre">Sobre</a></li>
-          <li><a href="index.html#funcionalidades">Funcionalidades</a></li>
-          <li><a href="index.html#seguranca">Segurança</a></li>
-          <li><a href="index.html#contato">Contato</a></li>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="tarefas.html">Tarefas</a></li>
+          <li><a href="estudos.html">Estudos</a></li>
+          <li><a href="compromissos.html">Compromissos</a></li>
+          <li><a href="progresso.html">Progresso</a></li>
+          <li><a href="checklist.html">Checklist</a></li>
+          <li><a href="perfil.html">Perfil</a></li>
         </ul>
       </nav>
 
-      <a href="index.html" class="header-cta">Voltar</a>
+      <a href="login.html" class="header-cta">Entrar</a>
 
-      <button class="mobile-menu-btn" aria-label="Abrir menu">
+      <button class="mobile-menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
@@ -45,50 +46,77 @@
         <div class="cadastro-content">
           <span class="badge">Cadastro de usuário</span>
 
-          <h1>Crie sua conta no Organize Já.</h1>
+          <h1>Crie sua conta no OrganizeJ.</h1>
 
           <p>
-            Preencha os dados abaixo para testar o fluxo de cadastro
-            e validar a estrutura do projeto.
+            Preencha os dados para testar o fluxo de cadastro integrado ao backend
+            local com Express e SQLite.
           </p>
 
           <ul class="check-list">
             <li>Campos obrigatórios validados</li>
-            <li>Layout responsivo</li>
-            <li>Experiência simples e direta</li>
+            <li>Senha enviada para hash no backend</li>
+            <li>Integração preservada com POST /api/cadastros</li>
           </ul>
         </div>
 
         <div class="cadastro-box">
-          <form class="form-cadastro">
+          <form class="form-cadastro" aria-describedby="mensagem-formulario">
             <div class="form-group">
               <label for="nome">Nome completo</label>
-              <input type="text" id="nome" name="nome" placeholder="Digite seu nome completo" required>
+              <input
+                type="text"
+                id="nome"
+                name="nome"
+                placeholder="Digite seu nome completo"
+                autocomplete="name"
+                minlength="3"
+                maxlength="80"
+                required
+              >
             </div>
 
             <div class="form-group">
               <label for="email">E-mail</label>
-              <input type="email" id="email" name="email" placeholder="Digite seu e-mail" required>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Digite seu e-mail"
+                autocomplete="email"
+                maxlength="120"
+                required
+              >
             </div>
 
             <div class="form-group">
               <label for="senha">Senha</label>
-              <input type="password" id="senha" name="senha" placeholder="Crie uma senha" required>
+              <input
+                type="password"
+                id="senha"
+                name="senha"
+                placeholder="Crie uma senha"
+                autocomplete="new-password"
+                minlength="6"
+                maxlength="72"
+                required
+              >
             </div>
 
             <button type="submit" class="btn btn-primary btn-full">Cadastrar</button>
           </form>
 
-          <div class="mensagem-formulario" id="mensagem-formulario"></div>
+          <div class="mensagem-formulario" id="mensagem-formulario" aria-live="polite"></div>
 
           <div class="cadastro-link">
-            <a href="index.html">Voltar para a página inicial</a>
+            <a href="login.html">Já tenho conta</a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
+  <script src="./app.js"></script>
   <script src="./script.js"></script>
 </body>
 </html>

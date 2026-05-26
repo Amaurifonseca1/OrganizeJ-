@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | OrganizeJ</title>
+  <meta name="description" content="Dashboard do OrganizeJ com resumo de tarefas, estudos, compromissos e checklist.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body data-page="dashboard">
+  <header class="site-header">
+    <div class="container header-container">
+      <a href="index.html" class="logo">OrganizeJ</a>
+      <nav class="nav-menu" aria-label="Navegação principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="tarefas.html">Tarefas</a></li>
+          <li><a href="estudos.html">Estudos</a></li>
+          <li><a href="compromissos.html">Compromissos</a></li>
+          <li><a href="progresso.html">Progresso</a></li>
+          <li><a href="checklist.html">Checklist</a></li>
+          <li><a href="perfil.html">Perfil</a></li>
+        </ul>
+      </nav>
+      <a href="tarefas.html" class="header-cta">Nova tarefa</a>
+      <button class="mobile-menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="container app-layout">
+      <div class="page-heading">
+        <span class="badge">Dashboard</span>
+        <h1>Resumo da rotina.</h1>
+        <p>Olá, <strong id="dashboard-name">Usuário OrganizeJ</strong>. Seus dados internos são lidos do localStorage.</p>
+      </div>
+
+      <div class="summary-grid">
+        <article class="summary-card"><span>Tarefas</span><strong id="summary-tasks">0</strong></article>
+        <article class="summary-card"><span>Concluídas</span><strong id="summary-completed">0</strong></article>
+        <article class="summary-card"><span>Estudos</span><strong id="summary-studies">0</strong></article>
+        <article class="summary-card"><span>Compromissos</span><strong id="summary-appointments">0</strong></article>
+        <article class="summary-card"><span>Checklist</span><strong id="summary-checklist">0/0</strong></article>
+      </div>
+
+      <div class="quick-links">
+        <a class="card" href="tarefas.html"><h3>Gerenciar tarefas</h3><p>Adicionar, concluir e excluir tarefas.</p></a>
+        <a class="card" href="estudos.html"><h3>Registrar estudos</h3><p>Salvar matéria, tópico e observações.</p></a>
+        <a class="card" href="progresso.html"><h3>Ver progresso</h3><p>Acompanhar indicadores gerais da rotina.</p></a>
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

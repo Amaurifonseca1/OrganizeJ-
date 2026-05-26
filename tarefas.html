@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarefas | OrganizeJ</title>
+  <meta name="description" content="Gerenciador de tarefas do OrganizeJ com persistência em localStorage.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body data-page="tarefas">
+  <header class="site-header">
+    <div class="container header-container">
+      <a href="index.html" class="logo">OrganizeJ</a>
+      <nav class="nav-menu" aria-label="Navegação principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="tarefas.html">Tarefas</a></li>
+          <li><a href="estudos.html">Estudos</a></li>
+          <li><a href="compromissos.html">Compromissos</a></li>
+          <li><a href="progresso.html">Progresso</a></li>
+          <li><a href="checklist.html">Checklist</a></li>
+          <li><a href="perfil.html">Perfil</a></li>
+        </ul>
+      </nav>
+      <a href="dashboard.html" class="header-cta">Dashboard</a>
+      <button class="mobile-menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="container app-layout two-panel">
+      <div>
+        <div class="page-heading">
+          <span class="badge">Tarefas</span>
+          <h1>Organize suas atividades.</h1>
+          <p>Adicione tarefas, marque como concluídas e mantenha tudo salvo no navegador.</p>
+        </div>
+
+        <form id="task-form" class="app-form" aria-describedby="task-message">
+          <div class="form-group">
+            <label for="task-title">Nova tarefa</label>
+            <input id="task-title" name="title" type="text" minlength="3" maxlength="100" placeholder="Ex.: Revisar atividade de programação" required>
+          </div>
+          <button class="btn btn-primary btn-full" type="submit">Adicionar tarefa</button>
+          <p id="task-message" class="form-message" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="list-panel">
+        <h2>Lista de tarefas</h2>
+        <p id="tasks-empty" class="empty-state">Nenhuma tarefa cadastrada ainda.</p>
+        <ul id="tasks-list" class="data-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

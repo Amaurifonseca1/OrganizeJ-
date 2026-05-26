@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estudos | OrganizeJ</title>
+  <meta name="description" content="Rastreador de estudos do OrganizeJ com matéria, tópico e anotações.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body data-page="estudos">
+  <header class="site-header">
+    <div class="container header-container">
+      <a href="index.html" class="logo">OrganizeJ</a>
+      <nav class="nav-menu" aria-label="Navegação principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="tarefas.html">Tarefas</a></li>
+          <li><a href="estudos.html">Estudos</a></li>
+          <li><a href="compromissos.html">Compromissos</a></li>
+          <li><a href="progresso.html">Progresso</a></li>
+          <li><a href="checklist.html">Checklist</a></li>
+          <li><a href="perfil.html">Perfil</a></li>
+        </ul>
+      </nav>
+      <a href="dashboard.html" class="header-cta">Dashboard</a>
+      <button class="mobile-menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="container app-layout two-panel">
+      <div>
+        <div class="page-heading">
+          <span class="badge">Estudos</span>
+          <h1>Acompanhe seus estudos.</h1>
+          <p>Registre matéria, tópico e observações para manter histórico de aprendizado.</p>
+        </div>
+
+        <form id="study-form" class="app-form" aria-describedby="study-message">
+          <div class="form-group">
+            <label for="subject">Matéria</label>
+            <input id="subject" name="subject" type="text" minlength="2" maxlength="80" required>
+          </div>
+          <div class="form-group">
+            <label for="topic">Tópico</label>
+            <input id="topic" name="topic" type="text" minlength="2" maxlength="100" required>
+          </div>
+          <div class="form-group">
+            <label for="notes">Observações</label>
+            <textarea id="notes" name="notes" maxlength="240" rows="4" placeholder="Resumo rápido do estudo"></textarea>
+          </div>
+          <button class="btn btn-primary btn-full" type="submit">Salvar estudo</button>
+          <p id="study-message" class="form-message" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="list-panel">
+        <h2>Registros</h2>
+        <p id="studies-empty" class="empty-state">Nenhum estudo registrado ainda.</p>
+        <ul id="studies-list" class="data-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

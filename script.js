@@ -1,26 +1,52 @@
-﻿/* global document, window, fetch */
+/* global document, window, fetch */
 
 const API_URL = "http://localhost:4000/api";
 
-window.addEventListener("DOMContentLoaded", function () {
-  const mobileMenuBtn = document.querySelector(".mobile-menu-btn");
-  const navMenu = document.querySelector(".nav-menu");
-  const navLinks = document.querySelectorAll(".nav-menu a");
-  const formCadastro = document.querySelector(".form-cadastro");
+function postCadastro(payload) {
+  if (typeof fetch === "function") {
+    return fetch(`${API_URL}/cadastros`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+    }).then(async function (response) {
+      const data = await response.json();
 
-  if (mobileMenuBtn && navMenu) {
-    mobileMenuBtn.addEventListener("click", function () {
-      navMenu.classList.toggle("active");
+      return {
+        ok: response.ok,
+        data,
+      };
     });
   }
 
-  navLinks.forEach(function (link) {
-    link.addEventListener("click", function () {
-      if (navMenu) {
-        navMenu.classList.remove("active");
+  return new Promise(function (resolve, reject) {
+    const request = new XMLHttpRequest();
+
+    request.open("POST", `${API_URL}/cadastros`, true);
+    request.setRequestHeader("Content-Type", "application/json");
+
+    request.onload = function () {
+      try {
+        resolve({
+          ok: request.status >= 200 && request.status < 300,
+          data: JSON.parse(request.responseText || "{}"),
+        });
+      } catch (error) {
+        reject(error);
       }
-    });
+    };
+
+    request.onerror = function () {
+      reject(new Error("API indisponível"));
+    };
+
+    request.send(JSON.stringify(payload));
   });
+}
+
+window.addEventListener("DOMContentLoaded", function () {
+  const formCadastro = document.querySelector(".form-cadastro");
 
   if (!formCadastro) {
     return;
@@ -49,8 +75,22 @@ window.addEventListener("DOMContentLoaded", function () {
       mensagemEl.classList.add(tipo);
     }
 
+    function isValidEmail(value) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    }
+
     if (!nome || !email || !senha) {
       showMessage("Preencha todos os campos para continuar.", "mensagem-erro");
+      return;
+    }
+
+    if (nome.length < 3) {
+      showMessage("O nome precisa ter pelo menos 3 caracteres.", "mensagem-erro");
+      return;
+    }
+
+    if (!isValidEmail(email)) {
+      showMessage("Informe um e-mail válido.", "mensagem-erro");
       return;
     }
 
@@ -65,22 +105,14 @@ window.addEventListener("DOMContentLoaded", function () {
         submitButton.textContent = "Cadastrando...";
       }
 
-      const response = await fetch(`${API_URL}/cadastros`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          nome,
-          email,
-          senha,
-        }),
+      const result = await postCadastro({
+        nome,
+        email,
+        senha,
       });
 
-      const data = await response.json();
-
-      if (!response.ok) {
-        showMessage(data.message || "Erro ao cadastrar usuário.", "mensagem-erro");
+      if (!result.ok) {
+        showMessage(result.data.message || "Erro ao cadastrar usuário.", "mensagem-erro");
         return;
       }
 

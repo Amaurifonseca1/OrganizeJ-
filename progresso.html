@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progresso | OrganizeJ</title>
+  <meta name="description" content="Visão de progresso do OrganizeJ com contadores de tarefas, estudos, compromissos e checklist.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body data-page="progresso">
+  <header class="site-header">
+    <div class="container header-container">
+      <a href="index.html" class="logo">OrganizeJ</a>
+      <nav class="nav-menu" aria-label="Navegação principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="tarefas.html">Tarefas</a></li>
+          <li><a href="estudos.html">Estudos</a></li>
+          <li><a href="compromissos.html">Compromissos</a></li>
+          <li><a href="progresso.html">Progresso</a></li>
+          <li><a href="checklist.html">Checklist</a></li>
+          <li><a href="perfil.html">Perfil</a></li>
+        </ul>
+      </nav>
+      <a href="dashboard.html" class="header-cta">Dashboard</a>
+      <button class="mobile-menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="container app-layout">
+      <div class="page-heading">
+        <span class="badge">Progresso</span>
+        <h1>Indicadores da rotina.</h1>
+        <p>Contadores gerados automaticamente a partir dos dados salvos no localStorage.</p>
+      </div>
+
+      <div class="summary-grid progress-grid">
+        <article class="summary-card"><span>Total de tarefas</span><strong id="progress-total-tasks">0</strong></article>
+        <article class="summary-card"><span>Tarefas concluídas</span><strong id="progress-completed-tasks">0</strong></article>
+        <article class="summary-card"><span>Tarefas pendentes</span><strong id="progress-pending-tasks">0</strong></article>
+        <article class="summary-card"><span>Registros de estudo</span><strong id="progress-studies">0</strong></article>
+        <article class="summary-card"><span>Compromissos</span><strong id="progress-appointments">0</strong></article>
+        <article class="summary-card"><span>Checklist marcado</span><strong id="progress-checklist">0</strong></article>
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
