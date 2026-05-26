@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil | OrganizeJ</title>
+  <meta name="description" content="Editor de perfil do OrganizeJ com nome, e-mail e objetivo principal.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body data-page="perfil">
+  <header class="site-header">
+    <div class="container header-container">
+      <a href="index.html" class="logo">OrganizeJ</a>
+      <nav class="nav-menu" aria-label="Navegação principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="tarefas.html">Tarefas</a></li>
+          <li><a href="estudos.html">Estudos</a></li>
+          <li><a href="compromissos.html">Compromissos</a></li>
+          <li><a href="progresso.html">Progresso</a></li>
+          <li><a href="checklist.html">Checklist</a></li>
+          <li><a href="perfil.html">Perfil</a></li>
+        </ul>
+      </nav>
+      <a href="dashboard.html" class="header-cta">Dashboard</a>
+      <button class="mobile-menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="container app-layout narrow-layout">
+      <div class="page-heading">
+        <span class="badge">Perfil</span>
+        <h1>Edite seus dados.</h1>
+        <p>As informações ficam salvas localmente para personalizar o dashboard.</p>
+      </div>
+
+      <form id="profile-form" class="app-form" aria-describedby="profile-message">
+        <div class="form-group">
+          <label for="profile-name">Nome</label>
+          <input id="profile-name" name="name" type="text" autocomplete="name" minlength="3" maxlength="80" required>
+        </div>
+        <div class="form-group">
+          <label for="profile-email">E-mail</label>
+          <input id="profile-email" name="email" type="email" autocomplete="email" maxlength="120" required>
+        </div>
+        <div class="form-group">
+          <label for="profile-goal">Objetivo principal</label>
+          <textarea id="profile-goal" name="goal" maxlength="180" rows="4" placeholder="Ex.: concluir as atividades da semana"></textarea>
+        </div>
+        <button class="btn btn-primary btn-full" type="submit">Salvar perfil</button>
+        <p id="profile-message" class="form-message" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

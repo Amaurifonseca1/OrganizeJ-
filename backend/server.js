@@ -1,23 +1,60 @@
-﻿const express = require("express");
+const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
 const bcrypt = require("bcryptjs");
+const helmet = require("helmet");
+const rateLimit = require("express-rate-limit");
 const Database = require("better-sqlite3");
 
 dotenv.config();
 
 const app = express();
 const port = process.env.PORT || 4000;
+const frontendUrl = process.env.FRONTEND_URL;
 
 const db = new Database(process.env.DATABASE_FILE || "./organizej.db");
-
 db.pragma("journal_mode = WAL");
 
+app.disable("x-powered-by");
+
+app.use(helmet());
+
 app.use(cors({
-  origin: process.env.FRONTEND_URL || "http://localhost:5500",
+  origin(origin, callback) {
+    if (!origin || origin === frontendUrl) {
+      callback(null, true);
+      return;
+    }
+
+    callback(null, false);
+  },
+  methods: ["GET", "POST", "OPTIONS"],
+  allowedHeaders: ["Content-Type"],
 }));
 
-app.use(express.json());
+app.use(express.json({ limit: "10kb" }));
+
+const apiLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 100,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    message: "Muitas requisições. Tente novamente mais tarde.",
+  },
+});
+
+const cadastroLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    message: "Muitas tentativas de cadastro. Tente novamente mais tarde.",
+  },
+});
+
+app.use("/api", apiLimiter);
 
 function isValidEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -35,60 +72,95 @@ function setupDatabase() {
   `).run();
 }
 
+function validateCadastro(payload) {
+  const nome = String(payload.nome || "").trim();
+  const email = String(payload.email || "").trim().toLowerCase();
+  const senha = String(payload.senha || "").trim();
+
+  if (nome.length < 3) {
+    return {
+      valid: false,
+      message: "O nome precisa ter pelo menos 3 caracteres.",
+    };
+  }
+
+  if (!isValidEmail(email)) {
+    return {
+      valid: false,
+      message: "Informe um e-mail válido.",
+    };
+  }
+
+  if (senha.length < 6) {
+    return {
+      valid: false,
+      message: "A senha precisa ter pelo menos 6 caracteres.",
+    };
+  }
+
+  return {
+    valid: true,
+    data: {
+      nome,
+      email,
+      senha,
+    },
+  };
+}
+
 app.get("/api/health", (req, res) => {
   res.json({
     status: "ok",
-    app: "Organize Já API",
+    app: "OrganizeJ API",
   });
 });
 
 app.get("/api/db-check", (req, res) => {
-  const result = db.prepare("SELECT datetime('now') AS agora").get();
+  try {
+    const result = db.prepare("SELECT datetime('now') AS agora").get();
 
-  res.json({
-    status: "ok",
-    database: "SQLite",
-    databaseTime: result.agora,
-  });
+    res.json({
+      status: "ok",
+      database: "SQLite",
+      databaseTime: result.agora,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Não foi possível consultar o banco de dados.",
+    });
+  }
 });
 
 app.get("/api/usuarios", (req, res) => {
-  const usuarios = db.prepare(`
-    SELECT id, nome, email, criado_em
-    FROM usuarios
-    ORDER BY criado_em DESC
-  `).all();
+  try {
+    const usuarios = db.prepare(`
+      SELECT id, nome, email, criado_em
+      FROM usuarios
+      ORDER BY criado_em DESC
+    `).all();
 
-  res.json({
-    total: usuarios.length,
-    usuarios,
-  });
+    res.json({
+      total: usuarios.length,
+      usuarios,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Não foi possível listar usuários.",
+    });
+  }
 });
 
-app.post("/api/cadastros", async (req, res) => {
+app.post("/api/cadastros", cadastroLimiter, async (req, res) => {
   try {
-    const nome = String(req.body.nome || "").trim();
-    const email = String(req.body.email || "").trim().toLowerCase();
-    const senha = String(req.body.senha || "").trim();
+    const validation = validateCadastro(req.body || {});
 
-    if (!nome || !email || !senha) {
+    if (!validation.valid) {
       return res.status(400).json({
-        message: "Preencha nome, e-mail e senha.",
+        message: validation.message,
       });
     }
 
-    if (!isValidEmail(email)) {
-      return res.status(400).json({
-        message: "Informe um e-mail válido.",
-      });
-    }
-
-    if (senha.length < 6) {
-      return res.status(400).json({
-        message: "A senha precisa ter pelo menos 6 caracteres.",
-      });
-    }
-
+    const { nome, email, senha } = validation.data;
     const senhaHash = await bcrypt.hash(senha, 10);
 
     const result = db.prepare(`
@@ -114,13 +186,31 @@ app.post("/api/cadastros", async (req, res) => {
     }
 
     return res.status(500).json({
-      message: "Erro interno ao cadastrar usuário.",
+      message: "Não foi possível cadastrar usuário.",
     });
   }
+});
+
+app.use((req, res) => {
+  res.status(404).json({
+    message: "Rota não encontrada.",
+  });
+});
+
+app.use((error, req, res, next) => {
+  if (error instanceof SyntaxError && "body" in error) {
+    return res.status(400).json({
+      message: "JSON inválido na requisição.",
+    });
+  }
+
+  res.status(500).json({
+    message: "Erro interno da API.",
+  });
 });
 
 setupDatabase();
 
 app.listen(port, () => {
-  console.log(`API rodando em http://localhost:${port}`);
+  console.log(`API OrganizeJ rodando em http://localhost:${port}`);
 });

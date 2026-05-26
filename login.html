@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | OrganizeJ</title>
+  <meta name="description" content="Login demonstrativo do OrganizeJ usando sessão local no navegador.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body data-page="login">
+  <header class="site-header">
+    <div class="container header-container">
+      <a href="index.html" class="logo">OrganizeJ</a>
+      <nav class="nav-menu" aria-label="Navegação principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="tarefas.html">Tarefas</a></li>
+          <li><a href="estudos.html">Estudos</a></li>
+          <li><a href="compromissos.html">Compromissos</a></li>
+          <li><a href="progresso.html">Progresso</a></li>
+          <li><a href="checklist.html">Checklist</a></li>
+          <li><a href="perfil.html">Perfil</a></li>
+        </ul>
+      </nav>
+      <a href="pagina2.html" class="header-cta">Criar conta</a>
+      <button class="mobile-menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="container app-layout narrow-layout">
+      <div class="page-heading">
+        <span class="badge">Acesso local</span>
+        <h1>Entrar no OrganizeJ.</h1>
+        <p>Login demonstrativo para criar uma sessão no navegador e acessar o dashboard.</p>
+      </div>
+
+      <form id="login-form" class="app-form" aria-describedby="login-message">
+        <div class="form-group">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="120" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Senha</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" minlength="6" maxlength="72" required>
+        </div>
+
+        <button class="btn btn-primary btn-full" type="submit">Entrar</button>
+        <p id="login-message" class="form-message" aria-live="polite"></p>
+        <p class="form-hint">Ainda não tem conta? <a href="pagina2.html">Cadastre-se</a>.</p>
+      </form>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

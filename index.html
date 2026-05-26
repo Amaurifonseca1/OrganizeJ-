@@ -1,37 +1,38 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Organize Já | Gestão de Tarefas e Rotina</title>
-  <meta name="description" content="Organize Já é uma plataforma acadêmica para organizar tarefas, estudos e compromissos com mais clareza e produtividade.">
-
+  <title>OrganizeJ | Gestão de Tarefas e Rotina</title>
+  <meta name="description" content="OrganizeJ é um projeto acadêmico para organizar tarefas, estudos, compromissos e progresso semanal.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="./style.css">
 </head>
 
-<body>
+<body data-page="home">
   <header class="site-header">
     <div class="container header-container">
-      <a href="index.html" class="logo">Organize Já</a>
+      <a href="index.html" class="logo">OrganizeJ</a>
 
-      <nav class="nav-menu">
+      <nav class="nav-menu" aria-label="Navegação principal">
         <ul>
-          <li><a href="#inicio">Início</a></li>
-          <li><a href="#sobre">Sobre</a></li>
-          <li><a href="#funcionalidades">Funcionalidades</a></li>
-          <li><a href="#seguranca">Segurança</a></li>
-          <li><a href="#contato">Contato</a></li>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="tarefas.html">Tarefas</a></li>
+          <li><a href="estudos.html">Estudos</a></li>
+          <li><a href="compromissos.html">Compromissos</a></li>
+          <li><a href="progresso.html">Progresso</a></li>
+          <li><a href="checklist.html">Checklist</a></li>
+          <li><a href="perfil.html">Perfil</a></li>
         </ul>
       </nav>
 
-      <a href="pagina2.html" class="header-cta">Criar conta</a>
+      <a href="login.html" class="header-cta">Entrar</a>
 
-      <button class="mobile-menu-btn" aria-label="Abrir menu">
+      <button class="mobile-menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
@@ -46,28 +47,30 @@
           <h1>Organize sua rotina sem complicação.</h1>
 
           <p>
-            Controle tarefas, estudos e compromissos em uma interface simples, rápida e organizada.
+            Controle tarefas, estudos, compromissos e progresso semanal em uma interface simples,
+            rápida e organizada.
           </p>
 
           <div class="hero-actions">
-            <a href="pagina2.html" class="btn btn-primary">Começar agora</a>
-            <a href="#funcionalidades" class="btn btn-secondary">Ver funcionalidades</a>
+            <a href="login.html" class="btn btn-primary">Entrar no app</a>
+            <a href="pagina2.html" class="btn btn-secondary">Criar conta</a>
+            <a href="dashboard.html" class="btn btn-secondary">Ver dashboard</a>
           </div>
 
-          <div class="hero-metrics">
+          <div class="hero-metrics" aria-label="Destaques do projeto">
             <div>
-              <strong>Rotina</strong><span>mais organizada</span>
+              <strong>10 páginas</strong><span>fluxo acadêmico completo</span>
             </div>
             <div>
-              <strong>API</strong><span>cadastro integrado</span>
+              <strong>SQLite</strong><span>cadastro integrado à API</span>
             </div>
             <div>
-              <strong>Foco</strong><span>menos bagunça</span>
+              <strong>Local</strong><span>dados internos no navegador</span>
             </div>
           </div>
         </div>
 
-        <div class="hero-panel">
+        <div class="hero-panel" aria-hidden="true">
           <div class="app-card">
             <div class="app-card-header">
               <span></span>
@@ -114,13 +117,13 @@
 
         <div class="text-block">
           <p>
-            O Organize Já foi desenvolvido para auxiliar usuários no gerenciamento
-            de tarefas, compromissos e estudos.
+            O OrganizeJ foi desenvolvido para auxiliar usuários no gerenciamento
+            de tarefas, estudos, compromissos e metas semanais.
           </p>
 
           <p>
-            A proposta é oferecer uma experiência objetiva, organizada e acessível,
-            mantendo foco em produtividade e facilidade de uso.
+            A proposta é oferecer uma experiência objetiva, acessível e fácil de testar
+            localmente, com frontend em HTML, CSS e JavaScript e backend em Node.js.
           </p>
         </div>
       </div>
@@ -131,26 +134,26 @@
         <div class="section-header">
           <span class="section-label">Funcionalidades</span>
           <h2>Recursos essenciais para organizar a rotina.</h2>
-          <p>Funcionalidades pensadas para uso prático no dia a dia.</p>
+          <p>Use o dashboard, cadastre tarefas, acompanhe estudos, registre compromissos e monitore progresso.</p>
         </div>
 
         <div class="grid-cards">
           <article class="card">
             <div class="card-icon">✓</div>
-            <h3>Cadastro de tarefas</h3>
-            <p>Registre tarefas e compromissos de forma rápida.</p>
+            <h3>Tarefas</h3>
+            <p>Cadastre, conclua e exclua tarefas com persistência no navegador.</p>
           </article>
 
           <article class="card">
             <div class="card-icon">★</div>
-            <h3>Definição de prioridades</h3>
-            <p>Organize atividades por importância e urgência.</p>
+            <h3>Estudos</h3>
+            <p>Registre matéria, tópico e observações para acompanhar sua evolução.</p>
           </article>
 
           <article class="card">
             <div class="card-icon">↗</div>
-            <h3>Acompanhamento</h3>
-            <p>Visualize o progresso das tarefas cadastradas.</p>
+            <h3>Progresso</h3>
+            <p>Veja contadores de tarefas, compromissos, estudos e checklist semanal.</p>
           </article>
         </div>
       </div>
@@ -162,16 +165,16 @@
           <span class="section-label">Segurança</span>
           <h2>Base preparada para dados reais.</h2>
           <p>
-            O projeto foi estruturado para separar interface, API e banco de dados,
-            evitando exposição direta de informações sensíveis no frontend.
+            O projeto separa interface, API e banco SQLite local. A tela de cadastro envia dados
+            para o backend e a senha é armazenada como hash.
           </p>
         </div>
 
         <ul class="check-list">
-          <li>Separação entre frontend e backend</li>
-          <li>Cadastro enviado via API</li>
-          <li>Senha preparada para criptografia</li>
-          <li>Arquivos sensíveis fora do Git</li>
+          <li>Frontend puro e testável em localhost</li>
+          <li>Cadastro enviado via POST /api/cadastros</li>
+          <li>SQLite local sem PostgreSQL</li>
+          <li>Arquivos sensíveis ignorados pelo Git</li>
         </ul>
       </div>
     </section>
@@ -179,20 +182,24 @@
     <section id="contato" class="section final-cta">
       <div class="container">
         <span class="section-label">Comece agora</span>
-        <h2>Crie sua conta e teste o fluxo de cadastro.</h2>
-        <p>Use a tela de cadastro para validar a integração do projeto.</p>
-        <a href="pagina2.html" class="btn btn-primary">Ir para cadastro</a>
+        <h2>Entre, crie sua conta ou teste o dashboard.</h2>
+        <p>As páginas internas funcionam com localStorage e o cadastro mantém integração com a API local.</p>
+        <div class="hero-actions center-actions">
+          <a href="login.html" class="btn btn-primary">Login</a>
+          <a href="pagina2.html" class="btn btn-secondary">Cadastro</a>
+          <a href="dashboard.html" class="btn btn-secondary">Dashboard</a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-container">
-      <strong>Organize Já</strong>
-      <span>Projeto acadêmico desenvolvido para gestão de tarefas.</span>
+      <strong>OrganizeJ</strong>
+      <span>Projeto acadêmico desenvolvido para gestão de tarefas e rotina.</span>
     </div>
   </footer>
 
-  <script src="./script.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>
