@@ -1,10 +1,12 @@
-/* global document, window */
+﻿/* global document, window, fetch */
+
+const API_URL = "http://localhost:4000/api";
 
 window.addEventListener("DOMContentLoaded", function () {
-  var mobileMenuBtn = document.querySelector(".mobile-menu-btn");
-  var navMenu = document.querySelector(".nav-menu");
-  var navLinks = document.querySelectorAll(".nav-menu a");
-  var formCadastro = document.querySelector(".form-cadastro");
+  const mobileMenuBtn = document.querySelector(".mobile-menu-btn");
+  const navMenu = document.querySelector(".nav-menu");
+  const navLinks = document.querySelectorAll(".nav-menu a");
+  const formCadastro = document.querySelector(".form-cadastro");
 
   if (mobileMenuBtn && navMenu) {
     mobileMenuBtn.addEventListener("click", function () {
@@ -12,48 +14,85 @@ window.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  if (navLinks.length > 0) {
-    navLinks.forEach(function (link) {
-      link.addEventListener("click", function () {
-        if (navMenu) {
-          navMenu.classList.remove("active");
-        }
-      });
+  navLinks.forEach(function (link) {
+    link.addEventListener("click", function () {
+      if (navMenu) {
+        navMenu.classList.remove("active");
+      }
     });
+  });
+
+  if (!formCadastro) {
+    return;
   }
 
-  if (formCadastro) {
-    formCadastro.addEventListener("submit", function (event) {
-      event.preventDefault();
+  formCadastro.addEventListener("submit", async function (event) {
+    event.preventDefault();
 
-      var nomeInput = document.getElementById("nome");
-      var emailInput = document.getElementById("email");
-      var senhaInput = document.getElementById("senha");
-      var mensagemEl = document.getElementById("mensagem-formulario");
+    const nomeInput = document.getElementById("nome");
+    const emailInput = document.getElementById("email");
+    const senhaInput = document.getElementById("senha");
+    const mensagemEl = document.getElementById("mensagem-formulario");
+    const submitButton = formCadastro.querySelector('button[type="submit"]');
 
-      var nome = nomeInput ? nomeInput.value.trim() : "";
-      var email = emailInput ? emailInput.value.trim() : "";
-      var senha = senhaInput ? senhaInput.value.trim() : "";
+    const nome = nomeInput ? nomeInput.value.trim() : "";
+    const email = emailInput ? emailInput.value.trim().toLowerCase() : "";
+    const senha = senhaInput ? senhaInput.value.trim() : "";
 
-      if (mensagemEl) {
-        mensagemEl.textContent = "";
-        mensagemEl.className = "mensagem-formulario";
-      }
-
-      if (nome === "" || email === "" || senha === "") {
-        if (mensagemEl) {
-          mensagemEl.textContent = "Preencha todos os campos para continuar.";
-          mensagemEl.classList.add("mensagem-erro");
-        }
+    function showMessage(texto, tipo) {
+      if (!mensagemEl) {
         return;
       }
 
-      if (mensagemEl) {
-        mensagemEl.textContent = "Cadastro simulado com sucesso no Organize Já! Projeto acadêmico, sem envio real de dados.";
-        mensagemEl.classList.add("mensagem-sucesso");
+      mensagemEl.textContent = texto;
+      mensagemEl.className = "mensagem-formulario";
+      mensagemEl.classList.add(tipo);
+    }
+
+    if (!nome || !email || !senha) {
+      showMessage("Preencha todos os campos para continuar.", "mensagem-erro");
+      return;
+    }
+
+    if (senha.length < 6) {
+      showMessage("A senha precisa ter pelo menos 6 caracteres.", "mensagem-erro");
+      return;
+    }
+
+    try {
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = "Cadastrando...";
       }
 
+      const response = await fetch(`${API_URL}/cadastros`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          nome,
+          email,
+          senha,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        showMessage(data.message || "Erro ao cadastrar usuário.", "mensagem-erro");
+        return;
+      }
+
+      showMessage("Cadastro realizado com sucesso no banco de dados.", "mensagem-sucesso");
       formCadastro.reset();
-    });
-  }
+    } catch (error) {
+      showMessage("Não foi possível conectar com a API.", "mensagem-erro");
+    } finally {
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.textContent = "Cadastrar";
+      }
+    }
+  });
 });
