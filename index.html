@@ -1,30 +1,35 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Organize Já - Aplicativo de Organização de Tarefas</title>
-  <meta name="description" content="Organize Já é um aplicativo desenvolvido para ajudar usuários a organizar tarefas, compromissos e estudos de forma simples, aumentando a produtividade e o controle da rotina.">
+
+  <title>Organize Já | Gestão de Tarefas e Rotina</title>
+  <meta name="description" content="Organize Já é uma plataforma acadêmica para organizar tarefas, estudos e compromissos com mais clareza e produtividade.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="./style.css">
 </head>
+
 <body>
-  <header id="header">
+  <header class="site-header">
     <div class="container header-container">
-      <a href="index.html" class="logo">Organize Já.</a>
+      <a href="index.html" class="logo">Organize Já</a>
 
       <nav class="nav-menu">
         <ul>
           <li><a href="#inicio">Início</a></li>
           <li><a href="#sobre">Sobre</a></li>
           <li><a href="#funcionalidades">Funcionalidades</a></li>
+          <li><a href="#seguranca">Segurança</a></li>
           <li><a href="#contato">Contato</a></li>
         </ul>
       </nav>
+
+      <a href="pagina2.html" class="header-cta">Criar conta</a>
 
       <button class="mobile-menu-btn" aria-label="Abrir menu">
         <span></span>
@@ -38,155 +43,153 @@
     <section id="inicio" class="hero">
       <div class="container hero-container">
         <div class="hero-content">
-          <h1>Organize suas tarefas, <br><span>controle sua rotina.</span></h1>
+          <h1>Organize sua rotina sem complicação.</h1>
 
           <p>
-            O Organize Já é um aplicativo desenvolvido para auxiliar usuários no gerenciamento
-            de tarefas, compromissos e estudos, oferecendo mais organização e produtividade
-            no dia a dia.
+            Controle tarefas, estudos e compromissos em uma interface simples, rápida e organizada.
           </p>
 
-          <a href="pagina2.html" class="btn btn-primary">Começar agora</a>
+          <div class="hero-actions">
+            <a href="pagina2.html" class="btn btn-primary">Começar agora</a>
+            <a href="#funcionalidades" class="btn btn-secondary">Ver funcionalidades</a>
+          </div>
 
-          <p style="margin-top: 8px; color: #c9c9c9; font-size: 0.9rem;">
-            Você será redirecionado para a tela de cadastro do Organize Já.
-          </p>
+          <div class="hero-metrics">
+            <div>
+              <strong>Rotina</strong><span>mais organizada</span>
+            </div>
+            <div>
+              <strong>API</strong><span>cadastro integrado</span>
+            </div>
+            <div>
+              <strong>Foco</strong><span>menos bagunça</span>
+            </div>
+          </div>
         </div>
 
-        <div class="hero-image">
-          <img
-            src="https://images.dualite.app/f58e9737-028f-4a3f-b6d9-ec017686d979/Cover-9349fd96-7cde-49cd-a36e-1ab3d68d15ea.webp"
-            alt="Interface do aplicativo Organize Já"
-          >
+        <div class="hero-panel">
+          <div class="app-card">
+            <div class="app-card-header">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+
+            <h2>Minha rotina</h2>
+
+            <div class="task-item active">
+              <span></span>
+              <div>
+                <strong>Estudar programação</strong>
+                <small>Prioridade alta</small>
+              </div>
+            </div>
+
+            <div class="task-item">
+              <span></span>
+              <div>
+                <strong>Revisar atividades</strong>
+                <small>Hoje às 18h</small>
+              </div>
+            </div>
+
+            <div class="task-item">
+              <span></span>
+              <div>
+                <strong>Organizar compromissos</strong>
+                <small>Rotina semanal</small>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="sobre" class="sobre">
-      <div class="container sobre-container">
-        <div class="sobre-image">
-          <img
-            src="https://images.dualite.app/f58e9737-028f-4a3f-b6d9-ec017686d979/UI1-ecdfac39-dd2c-47d8-b5cc-c6ded5d3d017.webp"
-            alt="Interface do aplicativo"
-          >
+    <section id="sobre" class="section">
+      <div class="container two-columns">
+        <div>
+          <span class="section-label">Sobre</span>
+          <h2>Uma solução simples para gestão pessoal.</h2>
         </div>
 
-        <div class="sobre-content">
-          <h2>O que é o Organize Já?</h2>
-
+        <div class="text-block">
           <p>
-            O <strong>Organize Já</strong> é um aplicativo de organização pessoal desenvolvido
-            com o objetivo de auxiliar usuários no gerenciamento de tarefas, compromissos
-            e atividades de estudo.
+            O Organize Já foi desenvolvido para auxiliar usuários no gerenciamento
+            de tarefas, compromissos e estudos.
           </p>
 
           <p>
-            A plataforma oferece uma interface simples, moderna e intuitiva que permite
-            planejar melhor a rotina, definir prioridades e acompanhar o progresso das
-            atividades de forma prática.
+            A proposta é oferecer uma experiência objetiva, organizada e acessível,
+            mantendo foco em produtividade e facilidade de uso.
           </p>
         </div>
       </div>
     </section>
 
-    <section id="funcionalidades" class="funcionalidades">
+    <section id="funcionalidades" class="section section-muted">
       <div class="container">
         <div class="section-header">
-          <h2>Funcionalidades</h2>
-          <p>
-            Recursos desenvolvidos para facilitar a organização e o acompanhamento
-            das atividades diárias.
-          </p>
+          <span class="section-label">Funcionalidades</span>
+          <h2>Recursos essenciais para organizar a rotina.</h2>
+          <p>Funcionalidades pensadas para uso prático no dia a dia.</p>
         </div>
 
         <div class="grid-cards">
-          <div class="card">
+          <article class="card">
             <div class="card-icon">✓</div>
             <h3>Cadastro de tarefas</h3>
-            <p>
-              Permite registrar tarefas e compromissos de forma rápida e organizada.
-            </p>
-          </div>
+            <p>Registre tarefas e compromissos de forma rápida.</p>
+          </article>
 
-          <div class="card">
-            <div class="card-icon">⭐</div>
+          <article class="card">
+            <div class="card-icon">★</div>
             <h3>Definição de prioridades</h3>
-            <p>
-              Ajuda o usuário a identificar quais atividades devem ser realizadas primeiro.
-            </p>
-          </div>
+            <p>Organize atividades por importância e urgência.</p>
+          </article>
 
-          <div class="card">
-            <div class="card-icon">📊</div>
-            <h3>Acompanhamento de atividades</h3>
-            <p>
-              Possibilita visualizar o progresso das tarefas e acompanhar metas diárias.
-            </p>
-          </div>
-
-          <div class="card">
-            <div class="card-icon">⚡</div>
-            <h3>Aumento da produtividade</h3>
-            <p>
-              Organize melhor seu tempo e reduza esquecimentos no dia a dia.
-            </p>
-          </div>
+          <article class="card">
+            <div class="card-icon">↗</div>
+            <h3>Acompanhamento</h3>
+            <p>Visualize o progresso das tarefas cadastradas.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <section id="beneficios" class="beneficios">
-      <div class="container">
-        <div class="section-header">
-          <h2>Benefícios do aplicativo</h2>
+    <section id="seguranca" class="section">
+      <div class="container security-box">
+        <div>
+          <span class="section-label">Segurança</span>
+          <h2>Base preparada para dados reais.</h2>
           <p>
-            Uma solução simples e eficiente para melhorar a organização pessoal
-            e a gestão da rotina.
+            O projeto foi estruturado para separar interface, API e banco de dados,
+            evitando exposição direta de informações sensíveis no frontend.
           </p>
         </div>
 
-        <div class="beneficios-list">
-          <div class="beneficio-item">
-            <h3>Melhor organização pessoal</h3>
-            <p>
-              Centralize compromissos e tarefas em um único ambiente digital.
-            </p>
-          </div>
+        <ul class="check-list">
+          <li>Separação entre frontend e backend</li>
+          <li>Cadastro enviado via API</li>
+          <li>Senha preparada para criptografia</li>
+          <li>Arquivos sensíveis fora do Git</li>
+        </ul>
+      </div>
+    </section>
 
-          <div class="beneficio-item">
-            <h3>Maior controle da rotina</h3>
-            <p>
-              Acompanhe atividades e compromissos com mais clareza e planejamento.
-            </p>
-          </div>
-
-          <div class="beneficio-item">
-            <h3>Mais produtividade</h3>
-            <p>
-              Gerencie melhor seu tempo e realize tarefas com mais eficiência.
-            </p>
-          </div>
-        </div>
+    <section id="contato" class="section final-cta">
+      <div class="container">
+        <span class="section-label">Comece agora</span>
+        <h2>Crie sua conta e teste o fluxo de cadastro.</h2>
+        <p>Use a tela de cadastro para validar a integração do projeto.</p>
+        <a href="pagina2.html" class="btn btn-primary">Ir para cadastro</a>
       </div>
     </section>
   </main>
 
-  <footer id="contato">
+  <footer class="site-footer">
     <div class="container footer-container">
-      <div class="footer-brand">
-        <h2>Organize Já.</h2>
-        <p>Simplificando sua rotina, uma tarefa por vez.</p>
-      </div>
-
-      <div class="footer-social">
-        <a href="#">Instagram</a>
-        <a href="#">LinkedIn</a>
-        <a href="#">Contato</a>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <p>&copy; 2026 Organize Já. Projeto acadêmico de front-end.</p>
+      <strong>Organize Já</strong>
+      <span>Projeto acadêmico desenvolvido para gestão de tarefas.</span>
     </div>
   </footer>
 

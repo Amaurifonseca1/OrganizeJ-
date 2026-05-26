@@ -1,30 +1,35 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cadastro de Usuário - Organize Já</title>
-  <meta name="description" content="Página de cadastro do Organize Já, aplicativo de organização de tarefas, compromissos e estudos.">
+
+  <title>Cadastro | Organize Já</title>
+  <meta name="description" content="Tela de cadastro do Organize Já, projeto acadêmico para organização de tarefas, estudos e compromissos.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="./style.css">
 </head>
+
 <body>
-  <header id="header">
+  <header class="site-header">
     <div class="container header-container">
-      <a href="index.html" class="logo">Organize Já.</a>
+      <a href="index.html" class="logo">Organize Já</a>
 
       <nav class="nav-menu">
         <ul>
-          <li><a href="index.html">Início</a></li>
+          <li><a href="index.html#inicio">Início</a></li>
           <li><a href="index.html#sobre">Sobre</a></li>
           <li><a href="index.html#funcionalidades">Funcionalidades</a></li>
+          <li><a href="index.html#seguranca">Segurança</a></li>
           <li><a href="index.html#contato">Contato</a></li>
         </ul>
       </nav>
+
+      <a href="index.html" class="header-cta">Voltar</a>
 
       <button class="mobile-menu-btn" aria-label="Abrir menu">
         <span></span>
@@ -37,13 +42,24 @@
   <main>
     <section class="cadastro-page">
       <div class="container cadastro-container">
-        <div class="cadastro-box">
-          <h1>Cadastro de usuário</h1>
+        <div class="cadastro-content">
+          <span class="badge">Cadastro de usuário</span>
+
+          <h1>Crie sua conta no Organize Já.</h1>
+
           <p>
-            Preencha os campos abaixo para realizar o cadastro no sistema Organize Já
-            e ter acesso às funcionalidades de organização de tarefas, compromissos e estudos.
+            Preencha os dados abaixo para testar o fluxo de cadastro
+            e validar a estrutura do projeto.
           </p>
 
+          <ul class="check-list">
+            <li>Campos obrigatórios validados</li>
+            <li>Layout responsivo</li>
+            <li>Experiência simples e direta</li>
+          </ul>
+        </div>
+
+        <div class="cadastro-box">
           <form class="form-cadastro">
             <div class="form-group">
               <label for="nome">Nome completo</label>
